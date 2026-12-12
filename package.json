@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-solvent-extraction-and-partition",
+  "version": "1.0.0",
+  "description": "Solvent extraction in Arabic: the partition coefficient, what one portion removes, why several small portions remove more, and the volume a target needs",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["chemistry", "solvent extraction", "partition coefficient", "practical", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
