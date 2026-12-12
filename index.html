@@ -47,6 +47,7 @@
   .cell .k { color:var(--dim); font-size:12.5px; }
   .cell .v { font-size:16.5px; color:#54504a; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
   .cell .v b { color:var(--plum); font-weight:600; }
+  .cell .v.ar { direction:rtl; text-align:right; font-family:inherit; font-size:15px; }
   .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
   .msg.bad { color:#c2517a; }
   .msg.good { color:#5f8f74; }
@@ -73,7 +74,7 @@
       <div class="cell"><div class="k">معامل التوزيع K</div><div class="v" id="kOut">-</div></div>
       <div class="cell"><div class="k">العضوية</div><div class="v" id="coOut">-</div></div>
       <div class="cell"><div class="k">المائية</div><div class="v" id="caOut">-</div></div>
-      <div class="cell"><div class="k">الطبقة اللي فيها أكتر</div><div class="v" id="whereOut">-</div></div>
+      <div class="cell"><div class="k">الطبقة اللي فيها أكتر</div><div class="v ar" id="whereOut">-</div></div>
     </div>
     <div class="msg" id="msg1"></div>
   </section>
@@ -122,7 +123,7 @@
   كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
-<script src="lib.js?v=20261212"></script>
+<script src="lib.js?v=20261212c"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
