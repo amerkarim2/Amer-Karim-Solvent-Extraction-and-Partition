@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الاستخلاص بالمذيبات ومعامل التوزيع</title>
+<meta name="description" content="الاستخلاص بالمذيبات: معامل التوزيع، والجزء اللي بيتشال في استخلاص واحد، وليه كذا كمية صغيرة بيشيلوا أكتر، والحجم اللازم لنسبة معينة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3f4742; --dim:#7e8782; --plum:#8a4f6d; --olive:#6f8a3f; --line:rgba(170,170,160,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #f4e3ea 0%, rgba(244,227,234,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #eef3db 0%, rgba(238,243,219,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f3f7f4 0%, rgba(243,247,244,0) 65%),
+      linear-gradient(180deg, #fffdfd 0%, #faf8f6 52%, #f8fbf6 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--plum); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,140,145,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--olive); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:96px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(138,79,109,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.five { grid-template-columns:repeat(5,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#54504a; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--plum); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:80px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الاستخلاص بالمذيبات</span></h1>
+  <p class="sub">المذاب بيتوزع بين طبقتين بنسبة ثابتة، والصفحة بتحسب الجزء اللي بيتشال، وبتوضح ليه كذا كمية صغيرة بيشيلوا أكتر من كمية واحدة كبيرة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. معامل التوزيع</h2>
+    <p class="formula ltr">K = c(organic) / c(aqueous)</p>
+    <p class="hint">تركيز المذاب في الطبقة العضوية وفي الطبقة المائية عند الاتزان.</p>
+    <div class="row">
+      <span class="field"><label for="co">العضوية (mol/L)</label><input type="number" id="co" value="8" step="1"></span>
+      <span class="field"><label for="ca">المائية (mol/L)</label><input type="number" id="ca" value="2" step="1"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">معامل التوزيع K</div><div class="v" id="kOut">-</div></div>
+      <div class="cell"><div class="k">العضوية</div><div class="v" id="coOut">-</div></div>
+      <div class="cell"><div class="k">المائية</div><div class="v" id="caOut">-</div></div>
+      <div class="cell"><div class="k">الطبقة اللي فيها أكتر</div><div class="v" id="whereOut">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. استخلاص واحد مقابل كذا كمية</h2>
+    <p class="formula ltr">f = V_aq / (V_aq + K V_org) , f_n = fⁿ</p>
+    <p class="hint">نفس الحجم الكلي للمذيب، مرة واحدة أو مقسوم على كذا كمية.</p>
+    <div class="row">
+      <span class="field"><label for="va">حجم الماء (mL)</label><input type="number" id="va" value="100" step="10"></span>
+      <span class="field"><label for="vo">حجم المذيب (mL)</label><input type="number" id="vo" value="100" step="10"></span>
+      <span class="field"><label for="k2">K</label><input type="number" id="k2" value="4" step="0.5"></span>
+      <span class="field"><label for="mass">الكتلة (g)</label><input type="number" id="mass" value="10" step="1"></span>
+      <span class="field"><label for="n">عدد المرات</label><input type="number" id="n" value="4" step="1"></span>
+    </div>
+    <div class="out five">
+      <div class="cell"><div class="k">الباقي بعد مرة (g)</div><div class="v" id="oneOut">-</div></div>
+      <div class="cell"><div class="k">الباقي بعد n (g)</div><div class="v" id="nOut">-</div></div>
+      <div class="cell"><div class="k">المتشال بعد n (g)</div><div class="v" id="extOut">-</div></div>
+      <div class="cell"><div class="k">حجم الكمية الواحدة (mL)</div><div class="v" id="pvOut">-</div></div>
+      <div class="cell"><div class="k">النسبة الباقية</div><div class="v" id="fracOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الحجم اللازم</h2>
+    <p class="formula ltr">V_org = V_aq (1/f - 1) / K</p>
+    <p class="hint">عايز تسيب نسبة معينة في الماء باستخلاص واحد؟ ده الحجم اللي محتاجه.</p>
+    <div class="row">
+      <span class="field"><label for="va3">حجم الماء (mL)</label><input type="number" id="va3" value="100" step="10"></span>
+      <span class="field"><label for="k3">K</label><input type="number" id="k3" value="4" step="0.5"></span>
+      <span class="field"><label for="want">النسبة الباقية</label><input type="number" id="want" value="0.1" step="0.05"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">الحجم اللازم (mL)</div><div class="v" id="needOut">-</div></div>
+      <div class="cell"><div class="k">النسبة الباقية</div><div class="v" id="wantOut">-</div></div>
+      <div class="cell"><div class="k">K</div><div class="v" id="k3Out">-</div></div>
+      <div class="cell"><div class="k">حجم الماء (mL)</div><div class="v" id="va3Out">-</div></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function clear(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function note(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run1() {
+    try {
+      var r = Extraction.partitionCoefficient(Number($('co').value), Number($('ca').value));
+      $('kOut').innerHTML = '<b>' + fmt(r.K) + '</b>';
+      $('coOut').textContent = fmt(r.organic);
+      $('caOut').textContent = fmt(r.aqueous);
+      $('whereOut').textContent = r.K > 1 ? 'العضوية' : (r.K < 1 ? 'المائية' : 'الاتنين زي بعض');
+      note('msg1', 'معامل التوزيع ' + iso(fmt(r.K)) + '، ' + (r.K > 1 ? 'فالمذاب بيفضّل الطبقة العضوية.' : 'فالمذاب بيفضّل الطبقة المائية.'));
+    } catch (e) { clear(['kOut', 'coOut', 'caOut', 'whereOut'], 'msg1', e); }
+  }
+
+  function run2() {
+    try {
+      var va = Number($('va').value), vo = Number($('vo').value), k = Number($('k2').value), m = Number($('mass').value), n = Number($('n').value);
+      var one = Extraction.oneExtraction(va, vo, k, m);
+      var rep = Extraction.repeatedExtraction(va, vo, k, m, n);
+      $('oneOut').innerHTML = '<b>' + fmt(one.massLeft) + '</b>';
+      $('nOut').textContent = fmt(rep.massLeft);
+      $('extOut').textContent = fmt(rep.massExtracted);
+      $('pvOut').textContent = fmt(rep.portionVolume);
+      $('fracOut').textContent = fmt(rep.fractionLeft);
+      note('msg2', 'استخلاص واحد بيسيب ' + iso(fmt(one.massLeft) + ' g') + '، لكن ' + iso(fmt(n)) + ' كميات كل واحدة ' + iso(fmt(rep.portionVolume) + ' mL') + ' بيسيبوا ' + iso(fmt(rep.massLeft) + ' g') + ' بس، أي إن ' + iso(fmt(rep.massExtracted) + ' g') + ' اتشالوا.');
+    } catch (e) { clear(['oneOut', 'nOut', 'extOut', 'pvOut', 'fracOut'], 'msg2', e); }
+  }
+
+  function run3() {
+    try {
+      var r = Extraction.volumeForTarget(Number($('va3').value), Number($('k3').value), Number($('want').value));
+      $('needOut').innerHTML = '<b>' + fmt(r.volumeOrganic) + '</b>';
+      $('wantOut').textContent = fmt(r.wantedFraction);
+      $('k3Out').textContent = fmt(r.K);
+      $('va3Out').textContent = fmt(Number($('va3').value));
+      note('msg3', 'عشان تسيب ' + iso(fmt(r.wantedFraction * 100) + '%') + ' في الماء، محتاج ' + iso(fmt(r.volumeOrganic) + ' mL') + ' مذيب عضوي في استخلاص واحد.');
+    } catch (e) { clear(['needOut', 'wantOut', 'k3Out', 'va3Out'], 'msg3', e); }
+  }
+
+  function all() { run1(); run2(); run3(); }
+  ['co', 'ca', 'va', 'vo', 'k2', 'mass', 'n', 'va3', 'k3', 'want'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
